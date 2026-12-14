@@ -18,7 +18,7 @@ All text, projects, services, experience and tools live in [`src/data.js`](src/d
 Images live in `public/` — `public/profile.jpg` and `public/projects/<project-id>/`.
 
 To add a project: copy its images into `public/projects/<new-id>/` and add an entry to the
-`projects` array in `src/data.js` (`cover`, `images`, optional `video`).
+`projects` array in `src/data.js` (`cover`, `images`, optional `videos`; a project with only `videos` and no `cover` uses its first video as the card preview).
 
 ## Deploy to GitHub Pages
 

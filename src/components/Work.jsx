@@ -1,6 +1,31 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { projects } from '../data';
 import ProjectModal from './ProjectModal';
+
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+function mediaLabel(p) {
+  const imgs = p.images.length;
+  const vids = (p.videos || []).length;
+  if (!imgs) return `▶ ${plural(vids, 'video')}`;
+  return plural(imgs, 'view') + (vids ? ` + ${plural(vids, 'video')}` : '');
+}
+
+// Silent looping preview used as a card cover; only plays while on screen.
+function CardVideo({ src }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || !('IntersectionObserver' in window)) return undefined;
+    const io = new IntersectionObserver(
+      ([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()),
+      { threshold: 0.3 }
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return <video ref={ref} src={`${src}#t=0.1`} muted loop playsInline preload="metadata" aria-hidden="true" />;
+}
 
 export default function Work() {
   const [active, setActive] = useState(null);
@@ -27,11 +52,12 @@ export default function Work() {
               style={{ '--delay': `${(i % 2) * 90}ms` }}
             >
               <div className="card__media">
-                <img src={p.cover} alt={p.title} loading="lazy" />
-                <span className="card__count">
-                  {p.images.length} {p.images.length === 1 ? 'view' : 'views'}
-                  {p.video ? ' + video' : ''}
-                </span>
+                {p.cover ? (
+                  <img src={p.cover} alt={p.title} loading="lazy" />
+                ) : (
+                  <CardVideo src={p.videos[0]} />
+                )}
+                <span className="card__count">{mediaLabel(p)}</span>
               </div>
               <div className="card__body">
                 <p className="card__meta">

@@ -6,7 +6,7 @@ const pad = (n) => String(n).padStart(2, '0');
 export default function ProjectModal({ project, index, total, onClose, onNav }) {
   const media = [
     ...project.images.map((src) => ({ type: 'img', src })),
-    ...(project.video ? [{ type: 'video', src: project.video }] : []),
+    ...(project.videos || []).map((src) => ({ type: 'video', src })),
   ];
   const [cur, setCur] = useState(0);
   // Notes panel starts open on wide screens, closed on phones/tablets
@@ -158,14 +158,16 @@ export default function ProjectModal({ project, index, total, onClose, onNav }) 
             <p className="lb__role">{project.role}</p>
             <p className="lb__summary">{project.summary}</p>
 
-            <dl className="lb__specs">
-              {project.specs.map(([k, v]) => (
-                <div key={k}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-            </dl>
+            {project.specs.length > 0 && (
+              <dl className="lb__specs">
+                {project.specs.map(([k, v]) => (
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
 
             <h4>Engineering focus</h4>
             <ul className="lb__focus">

@@ -152,7 +152,7 @@ export const projects = [
       ['Use', 'Car · desk · industrial'],
     ],
     tags: ['SolidWorks', 'Product Design', '3D Modeling', 'DFM'],
-    video: 'projects/phone-mount/animation.mp4',
+    videos: ['projects/phone-mount/animation.mp4'],
     images: [
       'projects/phone-mount/render-1.png',
       'projects/phone-mount/render-2.png',
@@ -212,19 +212,34 @@ export const projects = [
     tags: ['Sheet Metal', 'Mechanical Design', 'Industrial Engineering', 'DFM'],
     images: ['projects/cabinet/render-1.png'],
   },
-];
-
-// Animation reels shown in the "Animation" section (paths relative to /public).
-export const animations = [
+  // Animation projects: no images, the card plays the video as its cover.
   {
-    src: 'animation/animation-1.mp4',
+    id: 'animation-1',
     title: 'Mechanical Animation 01',
-    caption: '3D motion study and product visualisation',
+    subtitle: '3D motion study & product visualisation',
+    category: '3D Animation',
+    role: 'Mechanical Design Engineer',
+    summary:
+      'Animated 3D model showing how the assembly moves, fits and works: a clear way to explain a mechanism to clients, investors and manufacturing teams before anything is built.',
+    focus: ['Mechanism motion and kinematics', 'Assembly sequence clarity', 'Photorealistic product visualisation'],
+    specs: [],
+    tags: ['3D Animation', 'Product Visualisation', 'Mechanical Design'],
+    images: [],
+    videos: ['projects/animation-1/animation.mp4'],
   },
   {
-    src: 'animation/animation-2.mp4',
+    id: 'animation-2',
     title: 'Mechanical Animation 02',
-    caption: '3D motion study and product visualisation',
+    subtitle: '3D motion study & product visualisation',
+    category: '3D Animation',
+    role: 'Mechanical Design Engineer',
+    summary:
+      'Animated 3D model showing how the assembly moves, fits and works: a clear way to explain a mechanism to clients, investors and manufacturing teams before anything is built.',
+    focus: ['Mechanism motion and kinematics', 'Assembly sequence clarity', 'Photorealistic product visualisation'],
+    specs: [],
+    tags: ['3D Animation', 'Product Visualisation', 'Mechanical Design'],
+    images: [],
+    videos: ['projects/animation-2/animation.mp4'],
   },
 ];
 
