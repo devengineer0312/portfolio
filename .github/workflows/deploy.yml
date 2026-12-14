@@ -38,3 +38,6 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          # Pages can sit in its queue for a while; allow 20 min instead of the default 10.
+          timeout: 1200000
