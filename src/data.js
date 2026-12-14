@@ -214,6 +214,20 @@ export const projects = [
   },
 ];
 
+// Animation reels shown in the "Animation" section (paths relative to /public).
+export const animations = [
+  {
+    src: 'animation/animation-1.mp4',
+    title: 'Mechanical Animation 01',
+    caption: '3D motion study and product visualisation',
+  },
+  {
+    src: 'animation/animation-2.mp4',
+    title: 'Mechanical Animation 02',
+    caption: '3D motion study and product visualisation',
+  },
+];
+
 export const services = [
   {
     code: '01',

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 
 const links = [
   ['work', 'Work'],
+  ['animation', 'Animation'],
   ['services', 'Services'],
   ['experience', 'Experience'],
   ['tools', 'Tools'],
